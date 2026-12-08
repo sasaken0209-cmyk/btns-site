@@ -1,0 +1,91 @@
+# btns-site/.github/workflows/uptime-watch.yml （発注書 20261209_0654）
+# 1時間ごとに btnsbtns.com の死活を見る。失敗は GitHub 標準の失敗メールで知らせる。
+name: uptime-watch
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      expected_mx:
+        description: '期待するMX（陽性対照では存在せん名に差し替える）'
+        default: 'redrabbit384.sakura.ne.jp.'
+      expected_text:
+        description: '本文に含むべき語'
+        default: 'btns株式会社'
+      min_cert_days:
+        description: '証明書の残り日数の下限'
+        default: '14'
+
+permissions:
+  contents: read
+
+env:
+  EXPECTED_MX: ${{ inputs.expected_mx || 'redrabbit384.sakura.ne.jp.' }}
+  EXPECTED_TEXT: ${{ inputs.expected_text || 'btns株式会社' }}
+  MIN_CERT_DAYS: ${{ inputs.min_cert_days || '14' }}
+  FINAL_URL: 'https://www.btnsbtns.com/'
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: check
+        shell: bash
+        run: |
+          fails=0
+          retry() { # retry <項目名> <関数名>  最大3回（初回＋2回やり直し）
+            local name="$1" fn="$2" n
+            for n in 1 2 3; do
+              if "$fn"; then echo "OK $name"; return 0; fi
+              [ "$n" -lt 3 ] && sleep 20
+            done
+            echo "::error::FAIL $name"
+            fails=$((fails+1))
+          }
+          check_land() { # $url に着く先・200・本文
+            local out code eff
+            out=$(mktemp)
+            read -r code eff < <(curl -sSL --max-time 30 -o "$out" -w '%{http_code} %{url_effective}\n' "$url") || return 1
+            [ "$code" = "200" ] && [ "$eff" = "$FINAL_URL" ] && grep -q "$EXPECTED_TEXT" "$out"
+          }
+          a() { url=https://btnsbtns.com/; check_land; }
+          b() { url=http://btnsbtns.com/; check_land; }
+          cert_days() { # $1=host
+            local end
+            end=$(echo | openssl s_client -servername "$1" -connect "$1:443" 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2) || return 1
+            [ -n "$end" ] || return 1
+            echo $(( ( $(date -d "$end" +%s) - $(date +%s) ) / 86400 ))
+          }
+          c() {
+            local h d
+            for h in www.btnsbtns.com btnsbtns.com; do
+              d=$(cert_days "$h") || return 1
+              echo "cert $h 残り${d}日"
+              [ "$d" -ge "$MIN_CERT_DAYS" ] || return 1
+            done
+          }
+          d() { dig +short MX btnsbtns.com | grep -qF "$EXPECTED_MX"; }
+          retry "(a)https到達先" a
+          retry "(b)http到達先" b
+          retry "(c)証明書残り日数" c
+          retry "(d)MX" d
+          [ "$fails" -eq 0 ] || { echo "落ちた項目数: $fails"; exit 1; }
+
+  # 約60日停止の対策：週1回、このワークフロー自身を enable し直す（空コミットは使わん）。
+  # 呼び出しが通るかは確かめられるが、60日停止を実際に防げるかは未確認。
+  keepalive:
+    if: github.event_name == 'schedule' && github.event.schedule == '17 * * * *'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: enable self (Mon only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(date -u +%u%H)" = "103" ]; then
+            curl -sS -X PUT -H "Authorization: Bearer $GH_TOKEN" \
+              "https://api.github.com/repos/${{ github.repository }}/actions/workflows/uptime-watch.yml/enable"
+          fi
