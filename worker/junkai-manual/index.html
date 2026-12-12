@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>巡回清掃 作業マニュアル</title>
+<meta name="claude:search" content="駐車場・駐輪場の巡回清掃をする人向けの作業マニュアル。作業の流れ、警告書の貼り方の図、LINEでの報告の仕方、セブン-イレブンでの警告書の印刷方法、刷る枚数の計算、印刷代の精算の決まりをまとめたスマホ向けの案内ページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 現場で片手で読む、やさしく短い手順書
+   IDEA: 車のダッシュボードに置く作業カード。番号順に上から下へ
+   PICTURE: 警告書をワイパーの下に差し込む横からの図
+   COLOUR and TYPE: 白地・深い青緑の見出し帯・黄色は注意だけ／BIZ UDPGothic（読みやすいUD書体）
+   LAYOUT: 1列。番号の付いた節が続き、目次は横に流れる */
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0f1719);--ink:light-dark(#142024,#e6eef0);--mut:light-dark(#4b5a60,#a4b3b8);--line:light-dark(#d4dde0,#2d3a3e);--panel:light-dark(#eef5f6,#16242a);--acc:light-dark(#0b5c6b,#7fd0de);--onAcc:light-dark(#ffffff,#0f1719);--hl:light-dark(#ffd84a,#ffd84a);--onHl:light-dark(#142024,#142024);--ng:light-dark(#b3261e,#ff8a80);--ok:light-dark(#1d6b35,#7fdc9a)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.2;margin:0 0 8px;text-wrap:balance}
+h2{font-size:22px;line-height:1.35;margin:0;padding:10px 14px;background:var(--acc);color:var(--onAcc);border-radius:6px}
+h3{font-size:18px;margin:20px 0 6px}p{margin:0 0 12px}.mut{color:var(--mut);font-size:15px}
+svg text{fill:currentColor}svg{color:var(--ink)}figure{margin:14px 0}figcaption{color:var(--mut);font-size:15px;margin-top:6px}
+ol,ul{padding-left:1.3em;margin:0 0 12px}li{margin-bottom:6px}
+html{scroll-padding-top:16px}
+img{max-width:100%;height:auto;display:block;border-radius:6px}
+.pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.pg figure{margin:0}.pg figcaption{font-size:14px}
+.solo{max-width:420px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:28px 0 18px;border-bottom:1px solid var(--line)}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:8px 12px;border:1px solid var(--line);border-radius:20px;min-height:44px;display:flex;align-items:center}
+.toc a:focus-visible{outline:3px solid var(--hl)}
+.ver{font-size:14px;color:var(--mut)}
+</style>
+<header class="wrap top">
+<p class="ver">btns株式会社｜2026年12月版（写真入り）</p>
+<h1>巡回清掃 作業マニュアル</h1>
+<p>駐車場・駐輪場の巡回清掃の手順です。分からないことがあれば、その場の写真を撮ってLINEで相談してください。</p>
+<div class="pr no-print"><button type="button" id="printbtn"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>PDFで保存・印刷（A4）</button><span class="mut">押すと印刷の画面が出ます。プリンターの代わりに「PDFに保存」を選ぶとPDFになります。</span></div>
+<p class="print-only ver">最新版はこちら：https://www.btnsbtns.com/worker/junkai-manual/</p>
+<nav class="toc" aria-label="目次"><a href="#s0">準備物</a><a href="#flow">流れ</a><a href="#s1">①はじめに</a><a href="#s2">②清掃</a><a href="#s3">③自転車</a><a href="#s4">④警告書</a><a href="#s5">⑤確認・撮影</a><a href="#s6">⑥その他</a><a href="#s7">⑦LINE報告</a><a href="#s8">⑧警告書の印刷</a><a href="#s9">⑨精算</a></nav>
+</header>
+
+<style>.sec{padding:22px 0 8px}.note{background:var(--panel);border-radius:6px;padding:10px 14px;margin:10px 0}
+.warn{background:var(--hl);color:var(--onHl);border-radius:6px;padding:10px 14px;margin:10px 0;font-weight:700}</style>
+<style>
+.ico{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h2{display:flex;align-items:center;gap:10px}h2 .ico{color:var(--onAcc)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 14px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel);display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.card .ico{width:44px;height:44px;color:var(--acc)}.card b{font-size:17px}.card span{font-size:14px;color:var(--mut);line-height:1.5}
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:2px 10px;border-radius:12px;background:var(--acc);color:var(--onAcc);margin-top:6px}
+.flow{list-style:none;padding:0;margin:12px 0}
+.flow li{display:flex;align-items:center;gap:12px;position:relative;margin:0;padding:0 0 18px}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:23px;top:48px;bottom:2px;border-left:3px dotted var(--acc)}
+.flow .dot{width:48px;height:48px;border-radius:50%;background:var(--acc);color:var(--onAcc);display:grid;place-items:center;flex:none}
+.flow .dot .ico{color:var(--onAcc)}
+.flow a{color:var(--ink);text-decoration:none;display:block}.flow small{display:block;color:var(--mut);font-size:14px;line-height:1.5}
+.dd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.do,.dont{border-radius:10px;padding:12px;border:2px solid}
+.do{border-color:var(--ok)}.dont{border-color:var(--ng)}
+.do>b,.dont>b{display:flex;align-items:center;gap:6px;font-size:17px;margin-bottom:6px}
+.do>b{color:var(--ok)}.dont>b{color:var(--ng)}
+.do ul,.dont ul{margin:0;padding-left:1.1em;font-size:15px;line-height:1.6}
+.chain{display:flex;flex-direction:column;gap:0;margin:12px 0}
+.chain div{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.chain div .ico{color:var(--acc)}
+.chain i{display:block;text-align:center;font-style:normal;color:var(--acc);font-size:20px;line-height:1.4}
+.sum{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0;font-weight:700}
+.sum span{border:2px solid var(--acc);border-radius:8px;padding:8px 10px;text-align:center;line-height:1.4}
+.sum small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.ili{list-style:none;padding:0}.ili li{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}.ili li>.ico{color:var(--acc);margin-top:2px}
+.fig svg{width:100%;height:auto;display:block}
+.fig .ok{stroke:var(--ok)}.fig .ng{stroke:var(--ng)}.fig text.ok{fill:var(--ok);stroke:none}.fig text.ng{fill:var(--ng);stroke:none}
+.fig .bike{fill:var(--acc);stroke:none}.fig .rk{fill:none;stroke:currentColor;stroke-width:2}.fig .wl{stroke:currentColor;stroke-width:3;stroke-dasharray:8 6}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-broom" viewBox="0 0 24 24"><path d="M17 2l-5 9"/><path d="M8 11h8l2 10H6z"/><path d="M10 15v6M14 15v6"/></symbol>
+<symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16l4-8h5l4 8M9.5 8l4 8M13 5h3"/></symbol>
+<symbol id="i-paper" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l2-3h4l2 3"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l-1 13H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M15 4l5 5L9 20H4v-5z"/><path d="M13 6l5 5"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l2-5h12l2 5M5 9v11h14V9M4 9h16M10 20v-5h4v5"/></symbol>
+<symbol id="i-yen" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 7l4 5 4-5M12 12v6M9 13h6M9 16h6"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.5"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+</svg>
+<style>
+.pr{display:flex;flex-direction:column;gap:6px;margin:6px 0 4px}
+.pr button{font:inherit;font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:48px;padding:10px 16px;border-radius:8px;border:2px solid var(--acc);background:var(--bg);color:var(--acc);cursor:pointer}
+.pr button .ico{width:22px;height:22px;color:var(--acc)}
+.pr button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.print-only{display:none}
+@page{size:A4;margin:12mm 12mm 14mm}
+@media print{
+  :root{color-scheme:light}
+  html,body{background:#fff!important}
+  body{font-size:10.5pt;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:none;padding:0}
+  .no-print,.toc,.calc{display:none!important}
+  .print-only{display:block}
+  .top{padding:0 0 6mm}
+  h1{font-size:20pt}
+  h2{font-size:13pt;padding:5px 10px;break-after:avoid;page-break-after:avoid}
+  h3{font-size:11.5pt;break-after:avoid;page-break-after:avoid}
+  .sec{padding:5mm 0 2mm}
+  figure,.card,.do,.dont,.chain,.flow li,.num,.warn,.rule,.note,.sum,.fx,.ili li,.steps li{break-inside:avoid;page-break-inside:avoid}
+  img{max-height:62mm;width:auto;max-width:100%;object-fit:contain}
+  .solo{max-width:85mm}
+  .pg{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fig svg{max-height:55mm}
+  .dd.fig svg{height:32mm;width:auto;max-width:100%;margin:0 auto}
+  .dd{gap:6px}.do,.dont{padding:8px}
+  a{color:inherit;text-decoration:none}
+  .flow li{padding-bottom:10px}
+  .pb{break-before:page;page-break-before:always;padding-top:0}
+  #s1 .fig svg{height:30mm;width:auto}
+  .dd.fig svg{height:15mm!important}
+  #s3{display:grid;grid-template-columns:34mm minmax(0,1fr);column-gap:4mm;align-items:start}
+  #s3>h2,#s3>ul{grid-column:1/-1}
+  #s3>h3{margin:4px 0 0;font-size:10.5pt}
+  #s1 .fig svg{height:32mm}
+  #s3 h3{margin:8px 0 3px}.dd.fig{margin:4px 0}.dd.fig .do>b,.dd.fig .dont>b{font-size:10pt;margin-bottom:2px}
+  .sec{padding:4mm 0 1mm}h2+*{margin-top:6px!important}
+  .pg img{max-height:33mm!important}
+  #s8 .solo img{max-height:48mm}
+  #s9 figure img{max-height:36mm}
+  #s9 .solo img{max-height:24mm}
+  #s9 ol li{margin-bottom:2px}
+  .chain div{padding:4px 10px}.chain i{line-height:1.1;font-size:14px}
+  #s4 .pg img{max-height:40mm!important}
+  .flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm 6mm}
+  .flow li{padding:0}.flow li::after{display:none}
+  .flow .dot{width:34px;height:34px}.flow .dot .ico{width:20px;height:20px}
+  #flow>p{display:none}
+  .card{padding:3mm}.card .ico{width:30px;height:30px}.cards{gap:4mm;margin:3mm 0 4mm}
+  .pg{gap:3mm}.pg img{max-height:42mm}.pg figcaption{font-size:8.5pt;line-height:1.4}
+  figcaption{font-size:9pt}
+  .steps li{margin-bottom:4px}
+  .warn,.rule,.note{padding:6px 10px;margin:6px 0}
+  footer,.endnote{break-before:avoid}
+}
+</style>
+<main class="wrap">
+<section class="sec" id="s0">
+<h2><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg>準備物（持っていく物）</h2>
+<span class="tag">全部の現場で共通（必要に応じて）</span>
+<div class="cards">
+<div class="card"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg><b>ゴミ袋</b><span>拾ったゴミを入れる</span></div>
+<div class="card"><svg class="ico" aria-hidden="true"><use href="#i-broom"/></svg><b>掃除道具など</b><span>ほうき・ちりとり・トングなど</span></div>
+</div>
+<span class="tag">事前精算式の駐車場だけ</span>
+<p class="mut" style="margin:6px 0 0">精算機で先にお金を払い、チケットを車の中に置く方式の駐車場です。</p>
+<div class="cards">
+<div class="card"><svg class="ico" aria-hidden="true"><use href="#i-paper"/></svg><b>警告書（張り紙）</b><span>刷り方は<a href="#s8">⑧</a></span></div>
+<div class="card"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg><b>油性ペン</b><span>ペン代の精算は<a href="#s9">⑨</a></span></div>
+</div>
+</section>
+
+<section class="sec" id="flow">
+<h2><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg>1回の作業の流れ</h2>
+<ol class="flow">
+<li><span class="dot"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span><a href="#s1"><b>① 着いたら位置情報を送る</b><small>作業の前にLINEで</small></a></li>
+<li><span class="dot"><svg class="ico" aria-hidden="true"><use href="#i-broom"/></svg></span><a href="#s2"><b>② ゴミを拾う</b><small>袋にまとめる</small></a></li>
+<li><span class="dot"><svg class="ico" aria-hidden="true"><use href="#i-bike"/></svg></span><a href="#s3"><b>③ 自転車を整える</b><small>駐輪場だけ</small></a></li>
+<li><span class="dot"><svg class="ico" aria-hidden="true"><use href="#i-paper"/></svg></span><a href="#s4"><b>④ 警告書を付ける</b><small>決まりを守っていない車がある時だけ</small></a></li>
+<li><span class="dot"><svg class="ico" aria-hidden="true"><use href="#i-cam"/></svg></span><a href="#s5"><b>⑤ 見回って写真を撮る</b><small>撮る写真は⑦</small></a></li>
+<li><span class="dot"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></span><a href="#s7"><b>⑦ LINEのアルバムで報告</b><small>現場ごとに1つ</small></a></li>
+</ol>
+<p class="mut">番号を押すと、その説明に飛びます。</p>
+</section>
+
+<section class="sec pb" id="s1">
+<h2><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>① はじめに</h2>
+<p style="margin-top:12px">現場に着いたら、作業を始める前に<strong>LINEで位置情報を送って</strong>ください。</p>
+<figure class="fig solo" style="max-width:300px"><svg viewBox="0 0 300 220" role="img" aria-label="スマホのトーク画面。左下の＋を押し、位置情報を選ぶ図">
+<rect class="rk" x="20" y="10" width="120" height="200" rx="14"/><rect class="rk" x="30" y="40" width="100" height="22" rx="8"/><rect class="rk" x="50" y="72" width="80" height="22" rx="8"/>
+<circle cx="42" cy="190" r="11" fill="var(--hl)" stroke="none"/><text x="42" y="196" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--onHl)">＋</text>
+<path class="rk" d="M60 190 C 120 190 140 150 170 130" marker-end="url(#ar)"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect class="rk" x="170" y="95" width="115" height="60" rx="10"/>
+<g transform="translate(178,108) scale(1.4)" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></g>
+<text x="218" y="132" font-size="15" font-weight="700">位置情報</text>
+</svg><figcaption>トーク画面の左下「＋」→「位置情報」を押して送ります。</figcaption></figure>
+</section>
+
+<section class="sec" id="s2">
+<h2><svg class="ico" aria-hidden="true"><use href="#i-broom"/></svg>② 清掃</h2>
+<div class="dd">
+<div class="do"><b>◯ 拾う</b><ul><li>吸い殻・紙くず</li><li>落ち葉</li><li>傘など</li></ul></div>
+<div class="dont"><b>✕ 拾わない</b><ul><li>傘より大きい物・重い物（撮って報告＝⑥）</li><li>敷地の外のゴミ</li></ul></div>
+</div>
+<p>拾ったゴミは袋にまとめ、必ず持ち帰ってください。</p>
+</section>
+
+<section class="sec" id="s3">
+<h2><svg class="ico" aria-hidden="true"><use href="#i-bike"/></svg>③ 自転車の整理（該当する現場だけ）</h2>
+<ul style="margin-top:12px">
+<li>倒れている自転車を立て直します。</li>
+<li><strong>有料ラックの駐輪場</strong>：ラックにきちんとはまっていない自転車（お金がかからないギリギリの位置で止めているもの）は、奥までしっかりはめ直します。</li>
+<li><strong>白線の内側に止める駐輪場</strong>：白線の内側に収まるように、向きと位置を整えます。</li>
+</ul>
+<h3>有料ラック（上から見た図・青い棒が自転車）</h3>
+<div class="dd fig">
+<div class="do"><b>◯ 奥まで入っている</b><svg viewBox="0 0 140 150" role="img" aria-label="自転車の前輪がラックの奥まで入っている"><rect class="rk" x="10" y="118" width="120" height="14"/><rect class="bike" x="61" y="28" width="18" height="102" rx="9"/></svg></div>
+<div class="dont"><b>✕ 手前で止まっている</b><svg viewBox="0 0 140 150" role="img" aria-label="自転車がラックの手前で止まっている。奥まで押し込む"><rect class="rk" x="10" y="118" width="120" height="14"/><rect class="bike" x="61" y="4" width="18" height="90" rx="9"/><path class="ng" d="M70 98v14M64 106l6 7 6-7" fill="none" stroke-width="3" stroke-linecap="round"/></svg><span class="mut">→ 奥まで押し込む</span></div>
+</div>
+<h3>白線の駐輪場（上から見た図）</h3>
+<div class="dd fig">
+<div class="do"><b>◯ 線の内側</b><svg viewBox="0 0 140 150" role="img" aria-label="自転車が2本の白線の内側に収まっている"><line class="wl" x1="5" y1="30" x2="135" y2="30"/><line class="wl" x1="5" y1="120" x2="135" y2="120"/><rect class="bike" x="25" y="66" width="90" height="18" rx="9"/></svg></div>
+<div class="dont"><b>✕ はみ出している</b><svg viewBox="0 0 140 150" role="img" aria-label="自転車が斜めになり白線からはみ出している。向きを直す"><line class="wl" x1="5" y1="30" x2="135" y2="30"/><line class="wl" x1="5" y1="120" x2="135" y2="120"/><rect class="bike" x="61" y="20" width="18" height="110" rx="9" transform="rotate(40 70 75)"/></svg><span class="mut">→ 向きと位置を直す</span></div>
+</div>
+
+</section>
+
+<style>
+</style>
+<section class="sec pb" id="s4">
+<h2><svg class="ico" aria-hidden="true"><use href="#i-paper"/></svg>④ 警告書の貼り方（該当する現場だけ）</h2>
+<p style="margin-top:12px">決められた止め方をしていない車に、警告書を付けます。記入は<strong>油性ペン</strong>（ボールペンやマジック）で。</p>
+<figure class="solo"><img src="img/keikokusho_sample.png" alt="警告書の見本。駐車場名・車両番号・日時を書き、当てはまる項目にチェックを入れる" width="268" height="392"><figcaption>警告書の見本。駐車場名・車両番号・日時を書き、当てはまる所にチェックを入れます。</figcaption></figure>
+<div class="pg">
+<figure><img src="img/g1_wiper_ok.jpg" alt="◯ ワイパーを寝かせたまま少しだけ浮かせ、ワイパーとガラスの間に警告書を差し込むイラスト" width="720" height="540"><figcaption><b>◯ こうする</b>：ワイパーは<strong>1〜2mmだけ</strong>浮かせ、すき間に差し込む</figcaption></figure>
+<figure><img src="img/g2_wiper_ng.jpg" alt="✕ ワイパーを大きく立てたイラストに赤いバツ" width="720" height="540"><figcaption><b>✕ 大きく立てない</b>：バネで戻って、ガラスやワイパーを傷めることがあります</figcaption></figure>
+</div>
+<figure class="solo"><img src="img/p5b_keikoku_up.jpg" alt="ワイパーの下に警告書を差し込んだ実際の写真" width="960" height="560"><figcaption>差し込んだ後はこうなります（実際の写真・書いた所の一部はぼかしています）。</figcaption></figure>
+<ul>
+<li>ワイパーは<strong>1〜2mmだけ</strong>浮かせます。大きく立てないでください。</li>
+<li>警告書は、文字が車の外から読める向きで差し込みます。</li>
+<li>テープで貼る必要はありません。</li>
+<li>付けたら、<strong>車の全体</strong>と、<strong>警告書を近くから</strong>（書いた字が読めるように）の2枚を撮ります（⑦の写真6-1・6-2）。</li>
+</ul>
+</section>
+
+<section class="sec pb" id="s5">
+<h2><svg class="ico" aria-hidden="true"><use href="#i-cam"/></svg>⑤ 異常がないか確認・撮影</h2>
+<ul style="margin-top:12px">
+<li>目で見て、異常がないか確かめます。</li>
+<li>報告に使う場所を撮影します（撮る写真は⑦）。</li>
+</ul>
+</section>
+
+<section class="sec" id="s6">
+<h2><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg>⑥ その他</h2>
+<ul class="ili" style="margin-top:12px">
+<li><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg><div><strong>大型の粗大ゴミ</strong>：場所が分かるように、近くから1枚・少し離れて1枚の計2枚を撮って、報告だけで大丈夫です。<figure class="solo" style="margin:8px 0"><img src="img/p6_sodai.jpg" alt="フェンス際に捨てられたチャイルドシートの写真" width="268" height="358"><figcaption>例：捨てられたチャイルドシート。拾わずに撮って報告します。</figcaption></figure></div></li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-broom"/></svg><div><strong>駐輪場・駐車場の外のゴミ</strong>：拾わなくて大丈夫です。</div></li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-warn"/></svg><div><strong>危ないこと・無理なこと</strong>：しないでください。危ないと感じる作業はやめてください。</div></li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg><div><strong>分からないこと・迷うこと</strong>：そのままの状態を撮って、LINEで相談してください。</div></li>
+</ul>
+</section>
+
+<style>.ph li{counter-increment:p;position:relative;padding-left:40px;margin-bottom:10px}
+.ph li::before{content:counter(p);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--onAcc);display:grid;place-items:center;font-weight:700;font-size:14px}
+code{font-family:inherit;background:var(--panel);padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}</style>
+<section class="sec pb" id="s7">
+<h2><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>⑦ LINEでの報告</h2>
+<h3>1. 現場ごとにアルバムを1つ作る</h3>
+<p>作業が終わったら、作業した場所ごとにLINEのアルバムを1つ作って送ります。ほかの現場の写真が混ざらないようにしてください。</p>
+<h3>2. アルバムの名前</h3>
+<p><code>年月日_場所名</code>（例：<code>20261215_△△パーキング</code>）</p>
+<h3>3. アルバムに入れる写真</h3>
+<div class="pg">
+<figure><img src="img/p1_sign.jpg" alt="駐車場の看板の写真（社名などはぼかしています）" width="345" height="258"><figcaption><b>1 看板</b>：施設の名前が分かるもの</figcaption></figure>
+<figure><img src="img/p2_seisanki.jpg" alt="駐輪場の精算機の写真" width="268" height="258"><figcaption><b>2 精算機・ゲート</b>：ある場合。見て確かめるだけで大丈夫です</figcaption></figure>
+<figure><img src="img/p3_zenkei_a.jpg" alt="入口側から撮った駐輪場の全体の写真" width="374" height="197"><figcaption><b>3 全体（入口側から）</b>：清掃・整理の後に</figcaption></figure>
+<figure><img src="img/p3_zenkei_b.jpg" alt="奥側から撮った駐輪場の全体の写真" width="397" height="197"><figcaption><b>3 全体（奥側から）</b>：2枚で1セット</figcaption></figure>
+<figure><img src="img/p4_gomi.jpg" alt="拾ったゴミが入った入れ物の写真" width="232" height="310"><figcaption><b>4 拾ったゴミ</b>：ある場合。ゴミ袋やちりとりの中身</figcaption></figure>
+<figure><img src="img/p6_sodai.jpg" alt="粗大ゴミの写真" width="268" height="358"><figcaption><b>5 見つけた異常</b>：粗大ゴミなど。ある場合</figcaption></figure>
+<figure><img src="img/p5a_ihan_zentai.jpg" alt="警告書を付けた違反駐車の車を正面から撮った全体の写真（ナンバーはぼかしています）" width="720" height="750"><figcaption><b>6-1 違反駐車の車の全体</b>：該当する現場だけ。ナンバーが写るように正面から</figcaption></figure>
+<figure><img src="img/p5b_keikoku_up.jpg" alt="ワイパーの下に差し込んだ警告書を近くから撮った写真。書いた日時やチェックが読める" width="960" height="560"><figcaption><b>6-2 付けた警告書を近くから</b>：書いた字が読めるように、警告書を大きく</figcaption></figure>
+</div>
+<p class="mut">写真は状況に応じて増えても構いません。</p>
+<div class="warn">領収書の写真はアルバムに入れないでください。トークに写真で送ってください（⑨）。</div>
+<h3>4. 説明が必要な時</h3>
+<p>アルバムを送った後に、メッセージで短く教えてください。</p>
+</section>
+
+<style>
+.num{border:2px dashed var(--acc);border-radius:8px;padding:12px 14px;margin:12px 0}
+.num b{display:block;font-size:clamp(26px,7vw,34px);letter-spacing:.08em;line-height:1.3}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;position:relative;padding-left:40px;margin-bottom:10px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
+.calc{background:var(--panel);border-radius:8px;padding:14px;margin:12px 0}
+.calc label{display:block;font-size:15px;margin:8px 0 4px}
+.calc input{font:inherit;font-size:16px;width:100%;max-width:180px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.calc input:focus-visible{outline:3px solid var(--hl);outline-offset:1px}
+.res{margin-top:12px;font-size:17px}.res b{font-size:24px}
+.fx{font-weight:700;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:8px 0}
+</style>
+<section class="sec pb" id="s8">
+<h2><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg>⑧ 警告書の印刷（セブン-イレブン）</h2>
+<div class="num" aria-label="いまの予約番号">
+<span class="mut">いまの予約番号（英数字8文字）</span>
+<b id="resv">RF36EAKP</b>
+<span class="print-only mut">※印刷した日の番号です。番号は2週間ほどで変わるので、刷る前に上のページで最新の番号を確かめてください。</span>
+<span class="mut" id="resv-exp">2027年1月9日まで使えます。番号は2週間ほどで新しくなるので、刷る前にこのページで確かめてください。</span>
+</div>
+<h3>いつ・何枚刷る？</h3>
+<p>手元の警告書が<strong>1か月分を切ったら、3か月分</strong>を刷ってください。</p>
+<div class="fx">刷る枚数 ＝ 1か月に使う枚数 × 3 － 今ある枚数</div>
+<p class="mut">1か月に使う枚数 ＝ 最近使った枚数 ÷ その期間の月数。初めての方は、まず10枚刷ってください。</p>
+<div class="calc">
+<strong>計算してみる</strong>
+<label for="used">最近使った枚数</label><input id="used" type="number" inputmode="numeric" min="0" value="8">
+<label for="months">その期間（何か月）</label><input id="months" type="number" inputmode="numeric" min="1" value="2">
+<label for="have">今ある枚数</label><input id="have" type="number" inputmode="numeric" min="0" value="2">
+<div class="res" id="res" aria-live="polite"></div>
+<p class="mut" style="margin:8px 0 0">最初に入っている数字は例です。ご自分の数字に書き換えてください。</p>
+</div>
+<h3>刷り方：1枚だけネットプリントで刷り、残りはコピー</h3>
+<p>ネットプリントは1枚20円、コピーは1枚10円です。1枚だけネットプリントで刷り、それを原紙にして残りをコピーすると安くなります。</p>
+<div class="sum"><span>A ネットプリント<br>1枚<small>20円</small></span>＋<span>B コピー<br>残りの枚数<small>1枚10円</small></span>＝<span>例：10枚なら<br>110円<small>20円＋10円×9</small></span></div>
+<h3>A. ネットプリントで1枚刷る</h3>
+<ol class="steps">
+<li>セブン-イレブンに行き、店内のコピー機の前に行く。</li>
+<li>コピー機の画面の「プリント」を押す。</li>
+<li>「ネットプリント」を押す。</li>
+<li>上の予約番号（英数字8文字）を入れて、右下の「確認」を押す。</li>
+<li>印刷する書類が画面に出るので、「これで決定」を押す。</li>
+<li>枚数は<strong>1枚</strong>のまま、「コインでお支払い」を選び、画面の金額を入れる。</li>
+<li>「プリントスタート」を押す。</li>
+<li>印刷が終わると「領収書をプリントする」（オレンジのボタン）の画面が出るので、<strong>すぐに押す</strong>。領収書は、右側のお金を入れる機械の口から出ます。</li>
+<li>印刷された書類・領収書・お釣りを受け取る。</li>
+</ol>
+<figure class="solo"><img src="img/receipt_button.jpg" alt="コピー機の画面。右下のオレンジ色の「領収書をプリントする」ボタン" width="1000" height="760"><figcaption>印刷が終わると出る画面。右下のオレンジのボタンを押します。</figcaption></figure>
+<div class="warn">「領収書をプリントする」の画面は30秒で消えて、メニューに戻ってしまいます。印刷が終わったら、すぐに押してください。</div>
+<h3>B. その1枚をコピーする（白黒）</h3>
+<ol class="steps">
+<li>メニュー画面に戻ったら「コピー」を押す。</li>
+<li>Aで刷った1枚を、文字の面を下にしてガラス台に置き、ふたを閉める。</li>
+<li>白黒・A4を選び、枚数を入れる（刷る枚数から1を引いた数）。</li>
+<li>お金を入れて、スタートを押す。</li>
+<li>コピーが終わったら、同じように「領収書をプリントする」をすぐに押す。</li>
+<li>コピー・ガラス台の原紙・領収書・お釣りを、取り忘れないように受け取る。</li>
+</ol>
+<figure class="solo"><img src="img/g4_copy_glass.jpg" alt="コピー機のふたを開け、ガラス台の上に紙を置く手のイラスト" width="720" height="540"><figcaption>原紙は、<strong>文字の面を下</strong>にしてガラス台に置きます（絵では白い紙にしています）。</figcaption></figure>
+<div class="warn">コピーの領収書も必ず受け取ってください（領収書は2枚になります）。</div>
+<p>※スマホにアプリを入れる必要はありません。<br>※分からなければ、店員さんに「ネットプリントをしたい」「コピーをしたい」と伝えてください。</p>
+<div class="note"><strong>ひと工夫</strong>：何も書いていない1枚をクリアファイルに残しておくと、次からはBのコピーだけで済みます（どのコンビニでもコピーできます）。新しい版のお知らせがあった時は、原紙もネットプリントで刷り直してください。</div>
+</section>
+
+<style>.rule{border:2px solid var(--ink);border-radius:8px;padding:12px 14px;margin:12px 0}.rule b{font-size:19px}</style>
+<section class="sec pb" id="s9">
+<h2><svg class="ico" aria-hidden="true"><use href="#i-yen"/></svg>⑨ 印刷代・ペン代の精算</h2>
+<div class="chain">
+<div><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg><span>お店で立て替えて払う（<strong>領収書をもらう</strong>）</span></div><i aria-hidden="true">↓</i>
+<div><svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg><span>領収書の写真を<strong>トークに</strong>送る（アルバムとは別）</span></div><i aria-hidden="true">↓</i>
+<div><svg class="ico" aria-hidden="true"><use href="#i-yen"/></svg><span>月末のお支払いに足してお返しします</span></div>
+</div>
+<ol style="margin-top:12px">
+<li>領収書（ネットプリント分とコピー分）の写真を撮ります。</li>
+<li>警告書に書くための油性ペンを買った時も、同じように領収書の写真を撮ります。</li>
+<li>アルバムとは別に、<strong>トークに写真で</strong>送ってください。</li>
+<li>印刷代・ペン代は、月末のお支払いに足してお返しします。</li>
+</ol>
+<div class="warn">ほかの物（飲み物・お菓子など）と一緒の会計にしないでください。ペンをレジで買う時も、ペンだけで会計してください。</div>
+<figure><img src="img/receipts.jpg" alt="領収書3枚の写真。左からネットプリント20円、コピー500円、ペンだけを買ったレジの領収書" width="1100" height="671"><figcaption>見本：左からネットプリント（20円）・コピー（500円＝50枚）・ペンだけで会計したレジの領収書。</figcaption></figure>
+<p class="mut">金額は「20円＋10円×（枚数－1）」になります。10枚なら110円です。領収書に枚数は出ませんが、金額から分かるので、枚数を書いて送る必要はありません。</p>
+<h3>領収書を取り忘れた時</h3>
+<p>刷った警告書を、<strong>全部の枚数が分かるように広げて写真に撮り</strong>、刷った日とお店をひと言添えてトークに送ってください。上の計算の金額でお返しします。</p>
+<figure class="solo"><img src="img/g3_hirogeru.jpg" alt="刷った紙を少しずつずらして扇形に広げたイラスト" width="720" height="540"><figcaption>撮り方の見本：少しずつずらして広げ、全部の枚数が数えられるように撮ります。</figcaption></figure>
+<div class="rule"><b>取り忘れは、1年（1月〜12月）に2回まで</b><br>3回目からは、印刷代をお支払いできません。領収書は必ず受け取ってください。</div>
+<p class="mut">ペン代は、領収書がある時だけお返しします（写真で代えられるのは印刷代だけです）。</p>
+</section>
+
+<section class="sec no-print" style="padding-bottom:40px">
+<h2>困った時は</h2>
+<p style="margin-top:12px">いつものLINEのトークで連絡してください。その場の写真があると話が早いです。</p>
+<p class="ver">btns株式会社｜巡回清掃 作業マニュアル 2026年12月版</p>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const res=$('res');
+const calc=()=>{
+  const used=Math.max(0,Number($('used').value)||0), months=Math.max(1,Number($('months').value)||1), have=Math.max(0,Number($('have').value)||0);
+  const per=used/months, need=Math.ceil(per*3)-have, point=Math.ceil(per);
+  res.textContent='';
+  const p1=document.createElement('div');
+  if(per===0){p1.textContent='使った枚数を入れてください。初めての方は、まず10枚刷ってください。';res.append(p1);return;}
+  if(need<=0){p1.textContent='まだ刷らなくて大丈夫です。手元が'+point+'枚を切ったら、もう一度計算してください。';res.append(p1);return;}
+  const b=document.createElement('b'); b.textContent=need+'枚';
+  p1.append('刷る枚数：',b);
+  const p2=document.createElement('div'); p2.textContent='目安の金額：'+(20+10*(need-1))+'円（ネットプリント1枚＋コピー'+(need-1)+'枚）';
+  const p3=document.createElement('div'); p3.className='mut'; p3.textContent='1か月に約'+(Math.round(per*10)/10)+'枚。次は手元が'+point+'枚を切ったら刷ってください。';
+  res.append(p1,p2,p3);
+};
+['used','months','have'].forEach(id=>$(id).addEventListener('input',calc));
+$('printbtn').addEventListener('click',e=>{try{window.print()}catch(_){e.currentTarget.nextElementSibling.textContent='印刷の画面が開けませんでした。ブラウザのメニューの「印刷」や「共有」から保存してください。'}});
+calc();
+}
+</script>
+</body>
+</html>
