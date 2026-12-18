@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<title>まとめ管理 お見積り計算｜btns</title>
+<meta name="claude:search" content="駐車場の巡回清掃・集金・草刈りを現場ごとに入力し、単品とまとめの月額・年額を並べて出す見積もり計算の画面。パスワード入力の後、訪問回数や草刈り面積をボタンと数字で入れると、下の合計バーと内訳表が自動で変わる。料金シミュレーター、見積もりツールとも言える。">
+<style>
+:root{color-scheme:light dark;
+--paper:light-dark(#fdfbf6,#1d1a17);--desk:light-dark(#ece6dc,#121010);
+--ink:light-dark(#2b2622,#f1ece4);--mute:light-dark(#625d57,#b9b2a8);
+--head:light-dark(#f2ece2,#2c2722);--rule:light-dark(#e0d5c4,#3d3630);
+--acc:light-dark(#b45a1f,#f0a066);--acc-bg:#c8692a;--on-acc:#ffffff;
+--teal:light-dark(#2f7a78,#7cc9c5);--teal-bg:#2f7a78;
+--warn-bg:light-dark(#fff4d6,#3a3020);--warn-ink:light-dark(#6b4a00,#ffd98a);
+--field:light-dark(#ffffff,#26221e)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font:15px/1.7 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+.serif{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+.wrap{max-width:760px;margin:0 auto;padding:12px 10px 150px}
+.band{height:10px;background:linear-gradient(90deg,#dc9054,#e8a56b)}
+header{padding:14px 4px 6px}
+header .kick{font-size:11px;letter-spacing:.25em;color:var(--acc);margin:0}
+header h1{font-size:clamp(21px,5.6vw,28px);line-height:1.35;margin:2px 0 4px;font-weight:700}
+header p{margin:0;color:var(--mute);font-size:13px}
+.panel{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:14px 14px 12px;margin:12px 0;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+h2{font-size:17px;margin:0 0 10px;font-weight:700}
+h3{font-size:14px;margin:14px 0 6px;padding-left:8px;border-left:4px solid var(--acc-bg)}
+.mute{color:var(--mute);font-size:12.5px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.row>label.lbl{flex:0 0 100%;font-size:13px;font-weight:700}
+.row .hint{font-size:12px;color:var(--mute);flex:0 0 100%;margin-top:-4px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{appearance:none;border:1.5px solid var(--rule);background:var(--field);color:var(--ink);border-radius:999px;min-width:52px;min-height:40px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc-bg);border-color:var(--acc-bg);color:var(--on-acc);font-weight:700}
+.num{display:flex;align-items:center;gap:6px}
+.num input{width:96px;min-height:42px;font:inherit;font-size:17px;text-align:right;padding:4px 10px;border:1.5px solid var(--rule);border-radius:8px;background:var(--field);color:var(--ink)}
+.num input:focus,.seg button:focus-visible,.pw input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.num .u{font-size:14px}
+.calc-note{font-size:12.5px;color:var(--teal);font-weight:700}
+.sw{display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:8px 0}
+.sw input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;flex:0 0 auto;border:2px solid var(--mute);border-radius:6px;background:var(--field) center/16px 16px no-repeat;cursor:pointer}
+.sw input:checked{background-color:var(--acc-bg);border-color:var(--acc-bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.sw input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sw span{font-size:14px}
+.site{border:1.5px solid var(--rule);border-radius:10px;padding:10px 12px;margin:10px 0;background:var(--paper)}
+.site-h{display:flex;align-items:center;gap:8px}
+.site-h .no{background:var(--teal-bg);color:#fff;font-weight:700;border-radius:999px;font-size:12px;padding:1px 10px;flex:0 0 auto}
+.site-h input{flex:1 1 auto;min-height:38px;font:inherit;font-size:15px;border:none;border-bottom:1.5px dashed var(--rule);background:transparent;color:var(--ink);padding:2px 4px}
+.site-h input:focus{outline:none;border-bottom-color:var(--acc)}
+.iconbtn{appearance:none;border:1px solid var(--rule);background:var(--field);color:var(--mute);border-radius:8px;min-height:36px;padding:2px 10px;font:inherit;font-size:12.5px;cursor:pointer;flex:0 0 auto}
+.site-sum{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:8px;padding-top:8px;font-size:13px}
+.site-sum b{font-size:15px}
+.site-sum .m b{color:var(--acc)}
+.addbtn{appearance:none;width:100%;min-height:48px;border:2px dashed var(--acc-bg);background:transparent;color:var(--acc);font:inherit;font-weight:700;font-size:15px;border-radius:10px;cursor:pointer}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tools .iconbtn{min-height:40px}
+.cond{list-style:none;padding:0;margin:4px 0 0}
+.cond li{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:14px}
+.cond .mk{flex:0 0 22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;margin-top:1px}
+.cond .ok .mk{background:var(--teal-bg)}.cond .ng .mk{background:#a39a8f}
+.cond .ng{color:var(--mute)}
+.walkbtn{appearance:none;display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:14px;color:inherit;background:var(--field);border:1.5px dashed var(--acc-bg);border-radius:8px;padding:8px 10px;margin:2px 0 0 -2px;cursor:pointer;min-height:44px}
+.walkbtn[aria-pressed=true]{border-style:solid;border-color:var(--teal-bg)}
+.walkbtn small{display:block;font-size:12px;color:var(--acc);font-weight:700}
+.walkbtn[aria-pressed=true] small{color:var(--teal)}
+.walkbtn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.status{border-radius:8px;padding:9px 12px;font-size:14px;font-weight:700;margin-top:8px}
+.status.ok{background:var(--teal-bg);color:#fff}
+.status.ng{background:var(--warn-bg);color:var(--warn-ink)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:6px 0}
+@media(min-width:560px){.vs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.box{border:1px solid var(--rule);border-radius:10px;padding:12px 14px;background:var(--paper)}
+.box.win{border:2px solid var(--acc-bg);background:var(--head)}
+.box.ref{border-style:dashed;opacity:.85}
+.box .lbl{font-size:12.5px;color:var(--mute)}
+.box .amt{font-size:clamp(24px,7vw,30px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3}
+.box.win .amt{color:var(--acc)}
+.box .yr{font-size:14px;font-variant-numeric:tabular-nums}
+.save{margin:8px 0 2px;font-size:15px;font-weight:700;color:var(--teal)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:left;vertical-align:top}
+thead th{background:var(--head);font-weight:700}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.sum td{font-weight:700;border-top:2px solid var(--rule)}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--acc);padding:6px 0;min-height:36px}
+ul.notes{margin:4px 0;padding-left:1.2em;font-size:13px}
+ul.notes li{margin:3px 0}
+.priv{background:var(--teal-bg);color:#fff;border-radius:10px;padding:10px 14px;font-size:14px;margin:12px 0 0}
+.priv b{display:block;font-size:15px}
+.outbtns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.outbtns button{appearance:none;border:1.5px solid var(--acc-bg);background:var(--field);color:var(--acc);font:inherit;font-weight:700;font-size:14px;border-radius:8px;min-height:44px;padding:4px 16px;cursor:pointer}
+#copied{font-size:13px;color:var(--teal);font-weight:700;align-self:center}
+.flag{display:inline-block;background:var(--warn-bg);color:var(--warn-ink);font-size:12px;border-radius:6px;padding:1px 8px;margin:4px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--paper);border-top:2px solid var(--acc-bg);box-shadow:0 -2px 10px rgba(0,0,0,.12);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.bar-in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar .c{flex:1 1 0}
+.bar .l{font-size:11.5px;color:var(--mute);display:block;line-height:1.3}
+.bar .v{font-size:clamp(18px,5.4vw,22px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3}
+.bar .c.m .v{color:var(--acc)}
+.bar .c.ref .v{color:var(--mute)}
+.bar button{appearance:none;border:none;background:var(--acc-bg);color:#fff;border-radius:8px;min-height:44px;padding:4px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;flex:0 0 auto}
+/* gate */
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.gatebox{background:var(--paper);border:1px solid var(--rule);border-radius:12px;max-width:360px;width:100%;padding:24px 20px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.gatebox h1{font-size:19px;margin:6px 0 4px}
+.pw{display:flex;gap:8px;margin-top:14px}
+.pw input{flex:1;min-height:46px;font:inherit;font-size:17px;padding:4px 12px;border:1.5px solid var(--rule);border-radius:8px;background:var(--field);color:var(--ink)}
+.pw button{appearance:none;border:none;background:var(--acc-bg);color:#fff;border-radius:8px;min-height:46px;padding:0 18px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.err{color:var(--acc);font-size:13px;min-height:1.5em;margin-top:8px}
+[hidden]{display:none!important}
+@media print{.bar,.tools,.addbtn,.iconbtn,.outbtns,#gate{display:none!important}.panel{break-inside:avoid-page;box-shadow:none}body{background:#fff}.wrap{padding-bottom:0}}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <form class="gatebox" id="gateForm" autocomplete="off">
+    <div class="band" style="margin:-24px -20px 18px;border-radius:12px 12px 0 0"></div>
+    <p class="mute" style="margin:0">btns株式会社</p>
+    <h1 class="serif">まとめ管理 お見積り計算</h1>
+    <p class="mute" style="margin:0">パスワードを入れてください</p>
+    <div class="pw">
+      <input id="pw" type="password" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="パスワード" autofocus>
+      <button type="submit">開く</button>
+    </div>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+</div>
+
+<div id="app" hidden>
+<div class="band"></div>
+<div class="wrap">
+<header>
+  <p class="kick">ESTIMATE</p>
+  <h1 class="serif">巡回清掃・集金・草刈り<br>まとめ管理のお見積り計算</h1>
+  <p>現場ごとに入れると、単品とまとめの月額・年額を並べて出します。金額はすべて税込です。</p>
+</header>
+
+<div class="priv" role="note"><b>入力内容は送信・保存されません。</b>お使いの端末の中だけで計算します。ページを開いた後は、機内モードにしても計算できます（通信していない証拠です）。</div>
+
+<section class="panel" aria-labelledby="h-sites">
+  <h2 id="h-sites">現場</h2>
+  <p class="mute" style="margin:-4px 0 4px">入れるのは台数・回数・面積などの数字だけです。現場名は任意で、「A現場」などで十分です。</p>
+  <div id="sites"></div>
+  <button type="button" class="addbtn" id="add">＋ 現場を足す</button>
+  <div class="tools">
+    <button type="button" class="iconbtn" id="ex">計算例を入れる（10台・80㎡・3現場）</button>
+    <button type="button" class="iconbtn" id="reset">すべて消す</button>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="h-cond">
+  <h2 id="h-cond">まとめの単価が使える条件</h2>
+  <ul class="cond" id="cond"></ul>
+  <div class="status" id="status"></div>
+</section>
+
+<section class="panel" aria-labelledby="h-res" id="result">
+  <h2 id="h-res">お見積り</h2>
+  <div class="vs">
+    <div class="box" id="boxT"><div class="lbl">単品</div><div class="amt" id="tM">0円</div><div class="yr" id="tY">年 0円</div></div>
+    <div class="box win" id="boxM"><div class="lbl" id="mLbl">まとめ</div><div class="amt" id="mM">0円</div><div class="yr" id="mY">年 0円</div></div>
+  </div>
+  <div class="save" id="save"></div>
+  <div id="flags"></div>
+  <div class="outbtns">
+    <button type="button" id="copy">結果をコピー</button>
+    <button type="button" id="print">印刷する</button>
+    <span id="copied" role="status"></span>
+  </div>
+
+  <details id="det">
+    <summary>内訳を見る</summary>
+    <div id="breakdown"></div>
+  </details>
+
+  <h3>ご注意</h3>
+  <ul class="notes">
+    <li>月額 ＝ 訪問の単価×月の訪問回数 ＋ 集金の単価×月の集金回数 ＋ 草刈りの単価×面積（10㎡単位）＋ 作業中の駐車代</li>
+    <li>月の訪問回数は、清掃と集金の<b>多いほう</b>です（集金も訪問の日に行います）。訪問の単価は単品とまとめで同額です</li>
+    <li>草刈りは概ね月1回（夏は月2回）。料金は月額で、刈る回数では変わらず面積だけで決まります。面積は合計を10㎡単位に切り上げ、60㎡以下は最低額です</li>
+    <li>生垣は高さ50cm以下・奥行き50cm以下で1現場10mまで込み。10mを超える分は1mあたり月165円（まとめ）・220円（単品）です</li>
+    <li>駐車代は、作業中の駐車を無料にできない現場だけ。清掃・集金だけの日は1回330円、草刈りのある日は1回660円です。草刈りは年12回（4〜5月・10〜11月は月1回、6〜9月は月2回）として、年間の額を12で割った月平均で出しています</li>
+    <li>まとめなら、伸びきった状態からの初回の草刈りもまとめの料金に含みます。単品の場合、初回はスポットの草刈り（写真を拝見してお見積り）をお願いしています</li>
+    <li>訪問の単価は20台以下の現場の額です。21台以上の現場は別途お見積りします</li>
+    <li>集金は2027年2月以降の開始です</li>
+    <li>まとめは1年間の契約（契約日から1年・自動更新）。清掃だけのご依頼は縛りなし・1か月前のご連絡で終了できます</li>
+    <li>生垣で高さか奥行きが50cmを超えるもの・つる取り・低木・1.5mを超える木・除草剤・天災時の対応は別途お見積りです</li>
+    <li>1現場だけまとめの内容でお試しいただく場合の料金は、ご相談ください</li>
+  </ul>
+</section>
+<p class="mute" style="text-align:center">btns株式会社</p>
+</div>
+
+<div class="bar" role="region" aria-label="合計">
+  <div class="bar-in">
+    <div class="c t"><span class="l">単品 月額</span><span class="v" id="bT">0円</span></div>
+    <div class="c m" id="bMc"><span class="l" id="bMl">まとめ 月額</span><span class="v" id="bM">0円</span></div>
+    <button type="button" id="toRes">内訳</button>
+  </div>
+</div>
+</div>
+
+<script>
+/* ===== 料金（税込）・資料「まとめ管理のご案内」8〜9ページの式 ===== */
+const PRICE = {
+  visit(n){ return n>=4?1100 : n>=2?1430 : n===1?1540 : 0; },   // 単品・まとめ同額
+  coll:  {tan:2200, mat:1650},
+  grass10:{tan:880, mat:770},
+  grassMin:{tan:5500, mat:4620},
+  hedgeFree:10, hedgePerM:{tan:220, mat:165},
+  parkPlain:330, parkGrass:660,
+  maxCars:20
+};
+// 月ごとの草刈り回数（4〜5月・10〜11月は月1回、6〜9月は月2回、12〜3月なし）＝年12回
+const MOW = [0,0,0,1,1,2,2,2,2,1,1,0];
+
+function calcSite(s, mode){
+  const clean = +s.clean||0, coll = +s.coll||0;
+  const visits = Math.max(clean, coll);
+  const unit = PRICE.visit(visits);
+  const over = (+s.cars||0) > PRICE.maxCars;
+  const visitFee = over ? 0 : unit*visits;
+  const collFee = PRICE.coll[mode]*coll;
+  const area = Math.max(0, +s.area||0);
+  const area10 = area>0 ? Math.ceil(area/10)*10 : 0;
+  const grassFee = area10>0 ? Math.max(area10/10*PRICE.grass10[mode], PRICE.grassMin[mode]) : 0;
+  const grassIsMin = area10>0 && area10/10*PRICE.grass10[mode] <= PRICE.grassMin[mode];
+  const hedge = Math.max(0, +s.hedge||0);
+  const hedgeOver = Math.max(0, Math.ceil(hedge - PRICE.hedgeFree));
+  const hedgeFee = area10>0 ? hedgeOver*PRICE.hedgePerM[mode] : 0;
+  let parkYear = 0;
+  if (s.park){
+    for (const k0 of MOW){
+      const k = area10>0 ? k0 : 0;
+      const same = Math.min(k, visits);
+      parkYear += (visits-same)*PRICE.parkPlain + same*PRICE.parkGrass + (k-same)*PRICE.parkGrass;
+    }
+  }
+  const parkFee = parkYear/12;
+  const month = visitFee + collFee + grassFee + hedgeFee + parkFee;
+  return {visits, unit, over, visitFee, collFee, area10, grassFee, grassIsMin, hedgeOver, hedgeFee, parkFee, parkYear, month, year: (visitFee+collFee+grassFee+hedgeFee)*12 + parkYear};
+}
+function calcAll(sites, walk){
+  const T = sites.map(s=>calcSite(s,'tan')), M = sites.map(s=>calcSite(s,'mat'));
+  const sum = (a,k)=>a.reduce((x,r)=>x+r[k],0);
+  const cond = {
+    all: sites.length>0 && sites.every(s=>(+s.clean>0)&&(+s.coll>0)&&(+s.area>0)),
+    three: sites.length>=3,
+    walk: !!walk
+  };
+  cond.ok = cond.all && cond.three && cond.walk;
+  return {T, M, cond,
+    tan:{month:sum(T,'month'), year:sum(T,'year')},
+    mat:{month:sum(M,'month'), year:sum(M,'year')},
+    anyOver: sites.some(s=>(+s.cars||0)>PRICE.maxCars)};
+}
+if (typeof module!=='undefined') module.exports = {calcSite, calcAll, PRICE};
+</script>
+
+<script>
+(function(){
+if (typeof document==='undefined') return;
+const HASH = 'f0e80017af911cc5c875de1a783182177ce690983c94b8617666bf9505a61536';
+const KEY = 'btns-jpm-est-v1';
+const $ = id=>document.getElementById(id);
+const yen = v=>Math.round(v).toLocaleString('ja-JP')+'円';
+
+async function sha(t){
+  let b;
+  try { b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); } catch(e){ return null; }
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+function open(){ $('gate').hidden = true; $('app').hidden = false; render(); }
+const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+open();
+$('gateForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const v = $('pw').value.trim().toLowerCase();
+  const h = await sha(v);
+  if (h===HASH || (h===null && v==='jpm')){ ss.set(KEY+'-open','1'); open(); }
+  else { $('err').textContent = 'パスワードが違います'; $('pw').select(); }
+});
+
+const blank = ()=>({name:'', cars:10, clean:4, coll:2, area:'', hedge:'', park:false});
+// 入力内容はどこにも送らず、保存もしない（ページを閉じると消える）
+let state = {sites:[blank()], walk:false};
+let lastR = null;
+
+const CLEAN = [[0,'なし'],[1,'月1回'],[2,'月2回'],[3,'月3回'],[4,'月4回'],[8,'月8回']];
+const COLL  = [[0,'なし'],[1,'月1回'],[2,'月2回'],[4,'月4回']];
+
+function seg(i, key, opts){
+  return `<div class="seg" role="group">${opts.map(([v,l])=>`<button type="button" data-i="${i}" data-k="${key}" data-v="${v}" aria-pressed="${+state.sites[i][key]===v}">${l}</button>`).join('')}</div>`;
+}
+function esc(t){ return String(t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function buildSites(){
+  $('sites').innerHTML = state.sites.map((s,i)=>`
+  <div class="site" id="site${i}">
+    <div class="site-h"><span class="no">${i+1}</span>
+      <input data-i="${i}" data-k="name" value="${esc(s.name)}" placeholder="現場名（任意・A現場など）" aria-label="現場名">
+      <button type="button" class="iconbtn" data-copy="${i}">複製</button>
+      <button type="button" class="iconbtn" data-del="${i}" aria-label="現場${i+1}を消す">消す</button>
+    </div>
+    <div class="row"><label class="lbl">台数</label>
+      <div class="num"><input type="number" inputmode="numeric" min="1" data-i="${i}" data-k="cars" value="${esc(s.cars)}"><span class="u">台</span></div>
+      <span class="hint" data-over="${i}"></span></div>
+    <div class="row"><label class="lbl">巡回清掃</label>${seg(i,'clean',CLEAN)}</div>
+    <div class="row"><label class="lbl">集金</label>${seg(i,'coll',COLL)}</div>
+    <div class="row"><label class="lbl">草刈りの面積（植え込みの合計）</label>
+      <div class="num"><input type="number" inputmode="decimal" min="0" step="any" data-i="${i}" data-k="area" value="${esc(s.area)}" placeholder="0"><span class="u">㎡</span></div>
+      <span class="calc-note" data-area="${i}"></span>
+      <span class="hint">空欄か0なら草刈りなし</span></div>
+    <div class="row"><label class="lbl">生垣の長さ（50cm以下のもの）</label>
+      <div class="num"><input type="number" inputmode="decimal" min="0" step="any" data-i="${i}" data-k="hedge" value="${esc(s.hedge)}" placeholder="0"><span class="u">m</span></div>
+      <span class="hint">10mまでは草刈りに込み</span></div>
+    <label class="sw"><input type="checkbox" data-i="${i}" data-k="park" ${s.park?'checked':''}><span>作業中の駐車を<b>無料にできない</b>現場（駐車代をいただく）</span></label>
+    <div class="site-sum"><span>単品 <b data-st="${i}"></b></span><span class="m">まとめ <b data-sm="${i}"></b></span></div>
+  </div>`).join('');
+}
+
+function update(){
+  const R = calcAll(state.sites, state.walk);
+  state.sites.forEach((s,i)=>{
+    const t=R.T[i], m=R.M[i];
+    const a = document.querySelector(`[data-area="${i}"]`);
+    a.textContent = t.area10>0 ? `→ ${t.area10}㎡で計算${t.grassIsMin||m.grassIsMin?'（最低額）':''}` : '';
+    document.querySelector(`[data-over="${i}"]`).textContent = t.over ? '21台以上は訪問の単価を別途お見積り（下の額に訪問代は入っていません）' : '';
+    document.querySelector(`[data-st="${i}"]`).textContent = '月 '+yen(t.month);
+    document.querySelector(`[data-sm="${i}"]`).textContent = '月 '+yen(m.month);
+  });
+  // 条件
+  const c = R.cond;
+  $('cond').innerHTML = [
+    [c.all,'清掃・集金・草刈りの<b>すべての作業</b>を、どの現場にも頼む'],
+    [c.three,`<b>3現場以上</b>をまとめて頼む（いま${state.sites.length}現場）`],
+  ].map(([ok,t])=>`<li class="${ok?'ok':'ng'}"><span class="mk">${ok?'✓':'−'}</span><span>${t}</span></li>`).join('')
+  + `<li class="${c.walk?'ok':'ng'}"><button type="button" class="walkbtn" id="walkBtn" aria-pressed="${c.walk}"><span class="mk">${c.walk?'✓':'−'}</span><span>どの現場も、ほかのどれか1現場から<b>徒歩20分以内</b>（Googleマップの徒歩経路）<small>${c.walk?'確認済み（押すと外します）':'押して確認済みにする'}</small></span></button></li>`;
+  $('status').className = 'status '+(c.ok?'ok':'ng');
+  $('status').textContent = c.ok ? 'まとめの単価が使えます' : 'まだまとめの単価は使えません（まとめの額は参考です）';
+  // 結果
+  $('tM').textContent = yen(R.tan.month); $('tY').textContent = '年 '+yen(R.tan.year);
+  $('mM').textContent = yen(R.mat.month); $('mY').textContent = '年 '+yen(R.mat.year);
+  $('mLbl').textContent = c.ok ? 'まとめ' : 'まとめ（参考・条件を満たした場合）';
+  $('boxM').className = 'box '+(c.ok?'win':'ref');
+  $('bT').textContent = yen(R.tan.month); $('bM').textContent = yen(R.mat.month);
+  $('bMl').textContent = c.ok ? 'まとめ 月額' : 'まとめ 月額（参考）';
+  $('bMc').className = 'c m'+(c.ok?'':' ref');
+  const dm = R.tan.month-R.mat.month, dy = R.tan.year-R.mat.year;
+  $('save').textContent = (dm>0) ? `まとめなら月 ${yen(dm)}・年 ${yen(dy)} お得（約${Math.round(dm/R.tan.month*100)}%）` : '';
+  const fl=[];
+  if (R.anyOver) fl.push('21台以上の現場の訪問代は入っていません（別途お見積り）');
+  if (state.sites.some(s=>+s.area>0 && +s.hedge>10)) fl.push('生垣10mを超える分を足しています');
+  if (state.sites.some(s=>s.park)) fl.push('作業中の駐車代を含みます（月平均）');
+  $('flags').innerHTML = fl.map(t=>`<div class="flag">${t}</div>`).join(' ');
+  // 内訳
+  const rows = (lab, f)=>`<tr><td>${lab}</td>${['T','M'].map(k=>`<td class="n">${f(R[k])}</td>`).join('')}</tr>`;
+  let html = '';
+  state.sites.forEach((s,i)=>{
+    const t=R.T[i], m=R.M[i];
+    const nm = s.name ? esc(s.name) : `現場${i+1}`;
+    html += `<h3>${nm}</h3><div class="scroll"><table><thead><tr><th>作業</th><th class="n">単品</th><th class="n">まとめ</th></tr></thead><tbody>`;
+    if (t.visits>0) html += `<tr><td>訪問（巡回清掃）${t.visits}回</td>${[t,m].map(r=>`<td class="n">${r.over?'別途':yen(r.unit)+'×'+r.visits+'<br>'+yen(r.visitFee)}</td>`).join('')}</tr>`;
+    if (+s.coll>0) html += `<tr><td>集金 ${s.coll}回</td>${[t,m].map(r=>`<td class="n">${yen(r.collFee/s.coll)}×${s.coll}<br>${yen(r.collFee)}</td>`).join('')}</tr>`;
+    if (t.area10>0) html += `<tr><td>草刈り ${t.area10}㎡</td>${[t,m].map(r=>`<td class="n">${yen(r.grassFee)}${r.grassIsMin?'<br><small>最低額</small>':''}</td>`).join('')}</tr>`;
+    if (t.hedgeFee>0) html += `<tr><td>生垣 10m超の${t.hedgeOver}m</td>${[t,m].map(r=>`<td class="n">${yen(r.hedgeFee)}</td>`).join('')}</tr>`;
+    if (t.parkFee>0) html += `<tr><td>作業中の駐車代（月平均）</td>${[t,m].map(r=>`<td class="n">${yen(r.parkFee)}</td>`).join('')}</tr>`;
+    html += `<tr class="sum"><td>月額</td><td class="n">${yen(t.month)}</td><td class="n">${yen(m.month)}</td></tr>`;
+    html += `<tr><td>年額</td><td class="n">${yen(t.year)}</td><td class="n">${yen(m.year)}</td></tr></tbody></table></div>`;
+  });
+  html += `<h3>合計（${state.sites.length}現場）</h3><div class="scroll"><table><thead><tr><th></th><th class="n">単品</th><th class="n">まとめ</th></tr></thead><tbody>
+    <tr class="sum"><td>月額</td><td class="n">${yen(R.tan.month)}</td><td class="n">${yen(R.mat.month)}</td></tr>
+    <tr><td>年額</td><td class="n">${yen(R.tan.year)}</td><td class="n">${yen(R.mat.year)}</td></tr>
+    <tr><td>差額</td><td class="n" colspan="2">月 ${yen(dm)}・年 ${yen(dy)}</td></tr></tbody></table></div>`;
+  $('breakdown').innerHTML = html;
+  lastR = R;
+}
+function render(){ buildSites(); update(); }
+
+document.addEventListener('click', e=>{
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.k){ const i=+b.dataset.i; state.sites[i][b.dataset.k]=+b.dataset.v;
+    b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x===b)); update(); return; }
+  if (b.dataset.copy!==undefined){ const i=+b.dataset.copy; const c={...state.sites[i], name:''}; state.sites.splice(i+1,0,c); render(); return; }
+  if (b.dataset.del!==undefined){ if (state.sites.length===1){ state.sites=[blank()]; } else state.sites.splice(+b.dataset.del,1); render(); return; }
+});
+document.addEventListener('input', e=>{
+  const el = e.target; if (el.dataset.k===undefined) return;
+  const i=+el.dataset.i; state.sites[i][el.dataset.k] = el.type==='checkbox' ? el.checked : el.value; update();
+});
+$('cond').addEventListener('click', e=>{ if (e.target.closest('#walkBtn')){ state.walk = !state.walk; update(); document.getElementById('walkBtn').focus(); } });
+$('add').addEventListener('click', ()=>{ const last = state.sites[state.sites.length-1]; state.sites.push({...blank(), cars:last.cars, clean:last.clean, coll:last.coll}); render();
+  document.getElementById('site'+(state.sites.length-1)).scrollIntoView({behavior:'smooth',block:'start'}); });
+$('ex').addEventListener('click', ()=>{ state = {walk:true, sites:[1,2,3].map(n=>({name:'例 '+n, cars:10, clean:4, coll:2, area:80, hedge:'', park:false}))}; render(); });
+let armed=0;
+$('reset').addEventListener('click', ()=>{
+  if (!armed){ armed=1; $('reset').textContent='もう一度押すと消します'; setTimeout(()=>{armed=0; $('reset').textContent='すべて消す';},4000); return; }
+  armed=0; $('reset').textContent='すべて消す'; state={sites:[blank()], walk:false}; render(); });
+function summary(){
+  const R = lastR; if (!R) return '';
+  const L = ['巡回清掃・集金・草刈り まとめ管理のお見積り（税込）',''];
+  state.sites.forEach((s,i)=>{
+    const t=R.T[i], m=R.M[i];
+    const parts=[];
+    parts.push(`${s.cars||'-'}台`);
+    parts.push(+s.clean?`清掃 月${s.clean}回`:'清掃なし');
+    parts.push(+s.coll?`集金 月${s.coll}回`:'集金なし');
+    parts.push(t.area10?`草刈り ${t.area10}㎡`:'草刈りなし');
+    if (t.hedgeOver) parts.push(`生垣10m超 ${t.hedgeOver}m`);
+    if (s.park) parts.push('駐車代あり');
+    L.push(`■${s.name||('現場'+(i+1))}（${parts.join('・')}）`);
+    L.push(`　単品 月${yen(t.month)}／まとめ 月${yen(m.month)}${t.over?'（訪問代は別途お見積り）':''}`);
+  });
+  L.push('');
+  L.push(`合計（${state.sites.length}現場）`);
+  L.push(`　単品　月${yen(R.tan.month)}・年${yen(R.tan.year)}`);
+  L.push(`　まとめ 月${yen(R.mat.month)}・年${yen(R.mat.year)}${R.cond.ok?'':'（参考：まとめの条件を満たした場合）'}`);
+  const dm=R.tan.month-R.mat.month; if (dm>0) L.push(`　まとめなら月${yen(dm)}・年${yen(R.tan.year-R.mat.year)}お得`);
+  L.push('');
+  L.push('まとめの単価は、清掃・集金・草刈りのすべての作業、近い3現場以上（どれか1現場から徒歩20分以内）の場合です。');
+  L.push('btns株式会社');
+  return L.join('\n');
+}
+function flash(t){ $('copied').textContent=t; setTimeout(()=>{$('copied').textContent='';},3000); }
+$('copy').addEventListener('click', ()=>{
+  const text = summary();
+  const fallback = ()=>{ const ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,text.length);
+    let ok=false; try{ ok=document.execCommand('copy'); }catch(e){} ta.remove(); flash(ok?'コピーしました':'コピーできませんでした'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(()=>flash('コピーしました'), fallback);
+  else fallback();
+});
+$('print').addEventListener('click', ()=>{ $('det').open = true; try{ window.print(); }catch(e){} });
+addEventListener('beforeprint', ()=>{ $('det').open = true; });
+$('toRes').addEventListener('click', ()=>{ $('det').open = true; $('result').scrollIntoView({behavior:'smooth'}); });
+})();
+</script>
+</body>
+</html>
