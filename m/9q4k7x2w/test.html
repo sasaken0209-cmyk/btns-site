@@ -281,7 +281,6 @@ async function sha(t){
 }
 function open(){ $('gate').hidden = true; $('app').hidden = false; render(); }
 const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
-open();
 $('gateForm').addEventListener('submit', async e=>{
   e.preventDefault();
   const v = $('pw').value.trim().toLowerCase();
@@ -441,6 +440,8 @@ $('copy').addEventListener('click', ()=>{
 $('print').addEventListener('click', ()=>{ $('det').open = true; try{ window.print(); }catch(e){} });
 addEventListener('beforeprint', ()=>{ $('det').open = true; });
 $('toRes').addEventListener('click', ()=>{ $('det').open = true; $('result').scrollIntoView({behavior:'smooth'}); });
+// 同じタブで一度開いていれば、鍵の画面を飛ばす（すべての準備が済んでから）
+open();
 })();
 </script>
 </body>
