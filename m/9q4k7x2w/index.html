@@ -44,7 +44,9 @@ h3{font-size:14px;margin:14px 0 6px;padding-left:8px;border-left:4px solid var(-
 .num .u{font-size:14px}
 .calc-note{font-size:12.5px;color:var(--teal);font-weight:700}
 .sw{display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:8px 0}
-.sw input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--acc-bg);flex:0 0 auto}
+.sw input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;flex:0 0 auto;border:2px solid var(--mute);border-radius:6px;background:var(--field) center/16px 16px no-repeat;cursor:pointer}
+.sw input:checked{background-color:var(--acc-bg);border-color:var(--acc-bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.sw input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .sw span{font-size:14px}
 .site{border:1.5px solid var(--rule);border-radius:10px;padding:10px 12px;margin:10px 0;background:var(--paper)}
 .site-h{display:flex;align-items:center;gap:8px}
@@ -63,6 +65,11 @@ h3{font-size:14px;margin:14px 0 6px;padding-left:8px;border-left:4px solid var(-
 .cond .mk{flex:0 0 22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;margin-top:1px}
 .cond .ok .mk{background:var(--teal-bg)}.cond .ng .mk{background:#a39a8f}
 .cond .ng{color:var(--mute)}
+.walkbtn{appearance:none;display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:14px;color:inherit;background:var(--field);border:1.5px dashed var(--acc-bg);border-radius:8px;padding:8px 10px;margin:2px 0 0 -2px;cursor:pointer;min-height:44px}
+.walkbtn[aria-pressed=true]{border-style:solid;border-color:var(--teal-bg)}
+.walkbtn small{display:block;font-size:12px;color:var(--acc);font-weight:700}
+.walkbtn[aria-pressed=true] small{color:var(--teal)}
+.walkbtn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .status{border-radius:8px;padding:9px 12px;font-size:14px;font-weight:700;margin-top:8px}
 .status.ok{background:var(--teal-bg);color:#fff}
 .status.ng{background:var(--warn-bg);color:var(--warn-ink)}
@@ -153,7 +160,6 @@ ul.notes li{margin:3px 0}
 <section class="panel" aria-labelledby="h-cond">
   <h2 id="h-cond">まとめの単価が使える条件</h2>
   <ul class="cond" id="cond"></ul>
-  <label class="sw"><input type="checkbox" id="walk"><span>どの現場も、ほかの<b>どれか1現場から徒歩20分以内</b>（Googleマップの徒歩経路）</span></label>
   <div class="status" id="status"></div>
 </section>
 
@@ -337,9 +343,8 @@ function update(){
   $('cond').innerHTML = [
     [c.all,'清掃・集金・草刈りの<b>すべての作業</b>を、どの現場にも頼む'],
     [c.three,`<b>3現場以上</b>をまとめて頼む（いま${state.sites.length}現場）`],
-    [c.walk,'どの現場も、ほかのどれか1現場から<b>徒歩20分以内</b>']
-  ].map(([ok,t])=>`<li class="${ok?'ok':'ng'}"><span class="mk">${ok?'✓':'−'}</span><span>${t}</span></li>`).join('');
-  $('walk').checked = !!state.walk;
+  ].map(([ok,t])=>`<li class="${ok?'ok':'ng'}"><span class="mk">${ok?'✓':'−'}</span><span>${t}</span></li>`).join('')
+  + `<li class="${c.walk?'ok':'ng'}"><button type="button" class="walkbtn" id="walkBtn" aria-pressed="${c.walk}"><span class="mk">${c.walk?'✓':'−'}</span><span>どの現場も、ほかのどれか1現場から<b>徒歩20分以内</b>（Googleマップの徒歩経路）<small>${c.walk?'確認済み（押すと外します）':'押して確認済みにする'}</small></span></button></li>`;
   $('status').className = 'status '+(c.ok?'ok':'ng');
   $('status').textContent = c.ok ? 'まとめの単価が使えます' : 'まだまとめの単価は使えません（まとめの額は参考です）';
   // 結果
@@ -392,7 +397,7 @@ document.addEventListener('input', e=>{
   const el = e.target; if (el.dataset.k===undefined) return;
   const i=+el.dataset.i; state.sites[i][el.dataset.k] = el.type==='checkbox' ? el.checked : el.value; update();
 });
-$('walk').addEventListener('change', e=>{ state.walk = e.target.checked; update(); });
+$('cond').addEventListener('click', e=>{ if (e.target.closest('#walkBtn')){ state.walk = !state.walk; update(); document.getElementById('walkBtn').focus(); } });
 $('add').addEventListener('click', ()=>{ const last = state.sites[state.sites.length-1]; state.sites.push({...blank(), cars:last.cars, clean:last.clean, coll:last.coll}); render();
   document.getElementById('site'+(state.sites.length-1)).scrollIntoView({behavior:'smooth',block:'start'}); });
 $('ex').addEventListener('click', ()=>{ state = {walk:true, sites:[1,2,3].map(n=>({name:'例 '+n, cars:10, clean:4, coll:2, area:80, hedge:'', park:false}))}; render(); });
