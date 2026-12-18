@@ -185,6 +185,7 @@ ul.notes li{margin:3px 0}
   <h3>ご注意</h3>
   <ul class="notes">
     <li>月額 ＝ 訪問の単価×月の訪問回数 ＋ 集金の単価×月の集金回数 ＋ 草刈りの単価×面積（10㎡単位）＋ 作業中の駐車代</li>
+    <li>まとめの条件：どの現場も巡回清掃をご依頼いただき、集金・草刈りはその現場にあるものをすべてお任せいただくこと（集金や草刈りの無い現場も3現場の数に入ります）。3現場以上で、どの現場もほかのどれか1現場から徒歩20分以内であること</li>
     <li>月の訪問回数は、清掃と集金の<b>多いほう</b>です（集金も訪問の日に行います）。訪問の単価は単品とまとめで同額です</li>
     <li>草刈りは概ね月1回（夏は月2回）。料金は月額で、刈る回数では変わらず面積だけで決まります。面積は合計を10㎡単位に切り上げ、60㎡以下は最低額です</li>
     <li>生垣は高さ50cm以下・奥行き50cm以下で1現場10mまで込み。10mを超える分は1mあたり月165円（まとめ）・220円（単品）です</li>
@@ -253,7 +254,7 @@ function calcAll(sites, walk){
   const T = sites.map(s=>calcSite(s,'tan')), M = sites.map(s=>calcSite(s,'mat'));
   const sum = (a,k)=>a.reduce((x,r)=>x+r[k],0);
   const cond = {
-    all: sites.length>0 && sites.every(s=>(+s.clean>0)&&(+s.coll>0)&&(+s.area>0)),
+    all: sites.length>0 && sites.every(s=>+s.clean>0),   // 清掃は全現場で必須。集金・草刈りはその現場にある分を全部（無い現場は不要）
     three: sites.length>=3,
     walk: !!walk
   };
@@ -340,7 +341,7 @@ function update(){
   // 条件
   const c = R.cond;
   $('cond').innerHTML = [
-    [c.all,'清掃・集金・草刈りの<b>すべての作業</b>を、どの現場にも頼む'],
+    [c.all,'<b>どの現場も巡回清掃</b>を頼み、集金・草刈りは<b>その現場にあるものを全部</b>任せる（無い現場は不要）'],
     [c.three,`<b>3現場以上</b>をまとめて頼む（いま${state.sites.length}現場）`],
   ].map(([ok,t])=>`<li class="${ok?'ok':'ng'}"><span class="mk">${ok?'✓':'−'}</span><span>${t}</span></li>`).join('')
   + `<li class="${c.walk?'ok':'ng'}"><button type="button" class="walkbtn" id="walkBtn" aria-pressed="${c.walk}"><span class="mk">${c.walk?'✓':'−'}</span><span>どの現場も、ほかのどれか1現場から<b>徒歩20分以内</b>（Googleマップの徒歩経路）<small>${c.walk?'確認済み（押すと外します）':'押して確認済みにする'}</small></span></button></li>`;
@@ -425,7 +426,7 @@ function summary(){
   L.push(`　まとめ 月${yen(R.mat.month)}・年${yen(R.mat.year)}${R.cond.ok?'':'（参考：まとめの条件を満たした場合）'}`);
   const dm=R.tan.month-R.mat.month; if (dm>0) L.push(`　まとめなら月${yen(dm)}・年${yen(R.tan.year-R.mat.year)}お得`);
   L.push('');
-  L.push('まとめの単価は、清掃・集金・草刈りのすべての作業、近い3現場以上（どれか1現場から徒歩20分以内）の場合です。');
+  L.push('まとめの単価は、どの現場も巡回清掃をご依頼いただき、集金・草刈りはその現場にあるものをすべてお任せいただく場合で、近い3現場以上（どれか1現場から徒歩20分以内）の場合です。');
   L.push('btns株式会社');
   return L.join('\n');
 }
