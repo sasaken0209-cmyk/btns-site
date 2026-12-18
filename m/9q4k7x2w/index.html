@@ -86,6 +86,11 @@ details{margin-top:8px}
 summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--acc);padding:6px 0;min-height:36px}
 ul.notes{margin:4px 0;padding-left:1.2em;font-size:13px}
 ul.notes li{margin:3px 0}
+.priv{background:var(--teal-bg);color:#fff;border-radius:10px;padding:10px 14px;font-size:14px;margin:12px 0 0}
+.priv b{display:block;font-size:15px}
+.outbtns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.outbtns button{appearance:none;border:1.5px solid var(--acc-bg);background:var(--field);color:var(--acc);font:inherit;font-weight:700;font-size:14px;border-radius:8px;min-height:44px;padding:4px 16px;cursor:pointer}
+#copied{font-size:13px;color:var(--teal);font-weight:700;align-self:center}
 .flag{display:inline-block;background:var(--warn-bg);color:var(--warn-ink);font-size:12px;border-radius:6px;padding:1px 8px;margin:4px 0}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--paper);border-top:2px solid var(--acc-bg);box-shadow:0 -2px 10px rgba(0,0,0,.12);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
 .bar-in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
@@ -104,7 +109,7 @@ ul.notes li{margin:3px 0}
 .pw button{appearance:none;border:none;background:var(--acc-bg);color:#fff;border-radius:8px;min-height:46px;padding:0 18px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
 .err{color:var(--acc);font-size:13px;min-height:1.5em;margin-top:8px}
 [hidden]{display:none!important}
-@media print{.bar,.tools,.addbtn,.iconbtn{display:none!important}body{background:#fff}.wrap{padding-bottom:0}}
+@media print{.bar,.tools,.addbtn,.iconbtn,.outbtns,#gate{display:none!important}.panel{break-inside:avoid-page;box-shadow:none}body{background:#fff}.wrap{padding-bottom:0}}
 </style>
 </head>
 <body>
@@ -132,8 +137,11 @@ ul.notes li{margin:3px 0}
   <p>現場ごとに入れると、単品とまとめの月額・年額を並べて出します。金額はすべて税込です。</p>
 </header>
 
+<div class="priv" role="note"><b>入力内容は送信・保存されません。</b>お使いの端末の中だけで計算します（通信のない状態でも計算できます）。</div>
+
 <section class="panel" aria-labelledby="h-sites">
   <h2 id="h-sites">現場</h2>
+  <p class="mute" style="margin:-4px 0 4px">入れるのは台数・回数・面積などの数字だけです。現場名は任意で、「A現場」などで十分です。</p>
   <div id="sites"></div>
   <button type="button" class="addbtn" id="add">＋ 現場を足す</button>
   <div class="tools">
@@ -157,6 +165,11 @@ ul.notes li{margin:3px 0}
   </div>
   <div class="save" id="save"></div>
   <div id="flags"></div>
+  <div class="outbtns">
+    <button type="button" id="copy">結果をコピー</button>
+    <button type="button" id="print">印刷する</button>
+    <span id="copied" role="status"></span>
+  </div>
 
   <details id="det">
     <summary>内訳を見る</summary>
@@ -272,10 +285,9 @@ $('gateForm').addEventListener('submit', async e=>{
 });
 
 const blank = ()=>({name:'', cars:10, clean:4, coll:2, area:'', hedge:'', park:false});
-let state;
-try { state = JSON.parse(localStorage.getItem(KEY)) } catch(e){}
-if (!state || !Array.isArray(state.sites)) state = {sites:[blank()], walk:false};
-const save = ()=>{ try{ localStorage.setItem(KEY, JSON.stringify(state)) }catch(e){} };
+// 入力内容はどこにも送らず、保存もしない（ページを閉じると消える）
+let state = {sites:[blank()], walk:false};
+let lastR = null;
 
 const CLEAN = [[0,'なし'],[1,'月1回'],[2,'月2回'],[3,'月3回'],[4,'月4回'],[8,'月8回']];
 const COLL  = [[0,'なし'],[1,'月1回'],[2,'月2回'],[4,'月4回']];
@@ -289,7 +301,7 @@ function buildSites(){
   $('sites').innerHTML = state.sites.map((s,i)=>`
   <div class="site" id="site${i}">
     <div class="site-h"><span class="no">${i+1}</span>
-      <input data-i="${i}" data-k="name" value="${esc(s.name)}" placeholder="現場名（任意）" aria-label="現場名">
+      <input data-i="${i}" data-k="name" value="${esc(s.name)}" placeholder="現場名（任意・A現場など）" aria-label="現場名">
       <button type="button" class="iconbtn" data-copy="${i}">複製</button>
       <button type="button" class="iconbtn" data-del="${i}" aria-label="現場${i+1}を消す">消す</button>
     </div>
@@ -365,7 +377,7 @@ function update(){
     <tr><td>年額</td><td class="n">${yen(R.tan.year)}</td><td class="n">${yen(R.mat.year)}</td></tr>
     <tr><td>差額</td><td class="n" colspan="2">月 ${yen(dm)}・年 ${yen(dy)}</td></tr></tbody></table></div>`;
   $('breakdown').innerHTML = html;
-  save();
+  lastR = R;
 }
 function render(){ buildSites(); update(); }
 
@@ -388,6 +400,41 @@ let armed=0;
 $('reset').addEventListener('click', ()=>{
   if (!armed){ armed=1; $('reset').textContent='もう一度押すと消します'; setTimeout(()=>{armed=0; $('reset').textContent='すべて消す';},4000); return; }
   armed=0; $('reset').textContent='すべて消す'; state={sites:[blank()], walk:false}; render(); });
+function summary(){
+  const R = lastR; if (!R) return '';
+  const L = ['巡回清掃・集金・草刈り まとめ管理のお見積り（税込）',''];
+  state.sites.forEach((s,i)=>{
+    const t=R.T[i], m=R.M[i];
+    const parts=[];
+    parts.push(`${s.cars||'-'}台`);
+    parts.push(+s.clean?`清掃 月${s.clean}回`:'清掃なし');
+    parts.push(+s.coll?`集金 月${s.coll}回`:'集金なし');
+    parts.push(t.area10?`草刈り ${t.area10}㎡`:'草刈りなし');
+    if (t.hedgeOver) parts.push(`生垣10m超 ${t.hedgeOver}m`);
+    if (s.park) parts.push('駐車代あり');
+    L.push(`■${s.name||('現場'+(i+1))}（${parts.join('・')}）`);
+    L.push(`　単品 月${yen(t.month)}／まとめ 月${yen(m.month)}${t.over?'（訪問代は別途お見積り）':''}`);
+  });
+  L.push('');
+  L.push(`合計（${state.sites.length}現場）`);
+  L.push(`　単品　月${yen(R.tan.month)}・年${yen(R.tan.year)}`);
+  L.push(`　まとめ 月${yen(R.mat.month)}・年${yen(R.mat.year)}${R.cond.ok?'':'（参考：まとめの条件を満たした場合）'}`);
+  const dm=R.tan.month-R.mat.month; if (dm>0) L.push(`　まとめなら月${yen(dm)}・年${yen(R.tan.year-R.mat.year)}お得`);
+  L.push('');
+  L.push('まとめの単価は、清掃・集金・草刈りのすべての作業、近い3現場以上（どれか1現場から徒歩20分以内）の場合です。');
+  L.push('btns株式会社');
+  return L.join('\n');
+}
+function flash(t){ $('copied').textContent=t; setTimeout(()=>{$('copied').textContent='';},3000); }
+$('copy').addEventListener('click', ()=>{
+  const text = summary();
+  const fallback = ()=>{ const ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,text.length);
+    let ok=false; try{ ok=document.execCommand('copy'); }catch(e){} ta.remove(); flash(ok?'コピーしました':'コピーできませんでした'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(()=>flash('コピーしました'), fallback);
+  else fallback();
+});
+$('print').addEventListener('click', ()=>{ $('det').open = true; try{ window.print(); }catch(e){} });
+addEventListener('beforeprint', ()=>{ $('det').open = true; });
 $('toRes').addEventListener('click', ()=>{ $('det').open = true; $('result').scrollIntoView({behavior:'smooth'}); });
 })();
 </script>
